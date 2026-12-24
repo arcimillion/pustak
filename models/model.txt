@@ -1,0 +1,19 @@
+usermodel
+fullname string
+email   string  
+password    string
+cart    array of id
+isadmin bool
+order- array
+contact- number 
+picture- db
+
+product
+image
+name
+price
+discout
+time owned 
+bgcolor
+panelcolor
+textcolor
