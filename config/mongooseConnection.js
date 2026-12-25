@@ -1,6 +1,9 @@
 const mongoose=require('mongoose');
 const debug = require("debug")("development:mongoose");
-mongoose.connect("mongodb://127.0.0.1:27017/pustak")
+const config= require("config")
+
+mongoose
+.connect(`${config.get("MONGODB_URI")}/pustak`)
 .then(()=>{
     debug("connected");
 })
