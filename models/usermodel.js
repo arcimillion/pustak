@@ -13,7 +13,6 @@ const userSchema=mongoose.Schema({
         Type: Array,
         default: []
     },
-    isadmin: Boolean,
     orders: {
         Type: Array,
         default: []

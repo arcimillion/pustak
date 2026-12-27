@@ -1,0 +1,102 @@
+<%- include('./partials/header') %>
+
+    <% if (typeof error !== 'undefined' && error.length > 0) { %>
+        <div class="fixed top-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-lg bg-red-600 shadow-lg flex items-center gap-2">
+            <span class="text-sm font-medium text-white">
+                <%= error %>
+            </span>
+        </div>
+    <% } %>
+
+    <div class="min-h-screen w-full bg-stone-50 text-stone-800 flex items-center justify-center px-6 py-12">
+        <div class="w-full max-w-5xl grid grid-cols-1 md:grid-cols-2 bg-white rounded-2xl shadow-sm border border-stone-200 overflow-hidden">
+
+            <!-- Register Section -->
+            <div class="p-10 md:p-14 flex flex-col justify-center">
+                <div class="mb-8">
+                    <h3 class="text-3xl md:text-4xl font-bold tracking-tight text-stone-900">
+                        welcome to <span class="text-amber-700">pustak</span>
+                    </h3>
+                    <p class="text-stone-500 mt-2 text-base">
+                        Create your account and start renting your next favorite read.
+                    </p>
+                </div>
+
+                <form autocomplete="off" action="/users/register" method="post" class="space-y-4">
+                    <div>
+                        <input
+                            class="w-full px-4 py-3 rounded-lg bg-stone-100 border border-stone-200 text-stone-800 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-amber-600 focus:border-transparent transition"
+                            type="text"
+                            placeholder="Full Name"
+                            name="fullname"
+                            required
+                        >
+                    </div>
+                    <div>
+                        <input
+                            class="w-full px-4 py-3 rounded-lg bg-stone-100 border border-stone-200 text-stone-800 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-amber-600 focus:border-transparent transition"
+                            type="email"
+                            placeholder="Email Address"
+                            name="email"
+                            required
+                        >
+                    </div>
+                    <div>
+                        <input
+                            class="w-full px-4 py-3 rounded-lg bg-stone-100 border border-stone-200 text-stone-800 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-amber-600 focus:border-transparent transition"
+                            type="password"
+                            placeholder="Password"
+                            name="password"
+                            required
+                        >
+                    </div>
+                    <input
+                        class="w-full py-3 mt-2 rounded-lg bg-amber-700 hover:bg-amber-800 text-white font-semibold cursor-pointer transition shadow-sm"
+                        type="submit"
+                        value="Create My Account"
+                    >
+                </form>
+            </div>
+
+            <!-- Login Section -->
+            <div class="p-10 md:p-14 bg-stone-100/70 border-t md:border-t-0 md:border-l border-stone-200 flex flex-col justify-center">
+                <div class="mb-8">
+                    <h4 class="text-2xl md:text-3xl font-semibold text-stone-900">
+                        Login to your shelf
+                    </h4>
+                    <p class="text-stone-500 mt-2 text-base">
+                        Welcome back! Pick up right where you left off.
+                    </p>
+                </div>
+
+                <form autocomplete="off" action="/users/login" method="post" class="space-y-4">
+                    <div>
+                        <input
+                            class="w-full px-4 py-3 rounded-lg bg-white border border-stone-200 text-stone-800 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-amber-600 focus:border-transparent transition"
+                            type="email"
+                            placeholder="Email Address"
+                            name="email"
+                            required
+                        >
+                    </div>
+                    <div>
+                        <input
+                            class="w-full px-4 py-3 rounded-lg bg-white border border-stone-200 text-stone-800 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-amber-600 focus:border-transparent transition"
+                            type="password"
+                            placeholder="Password"
+                            name="password"
+                            required
+                        >
+                    </div>
+                    <input
+                        class="w-full py-3 mt-2 rounded-lg bg-stone-900 hover:bg-stone-800 text-white font-semibold cursor-pointer transition shadow-sm"
+                        type="submit"
+                        value="Login"
+                    >
+                </form>
+            </div>
+
+        </div>
+    </div>
+
+<%- include('./partials/footer') %>
