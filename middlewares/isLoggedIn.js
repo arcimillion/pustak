@@ -1,5 +1,5 @@
 const jwt = require("jsonwebtoken");
-const userModel = require("../models/userModel");
+const userModel = require("../models/usermodel");
 
 module.exports = async function (req, res, next) {
   if (!req.cookies.token) {
@@ -8,7 +8,7 @@ module.exports = async function (req, res, next) {
   }
 
   try {
-    let decoded = jwt.verify(req.cookies.token, process.env.JWT_KEY);
+    let decoded = jwt.verify(req.cookies.token, process.env.JWT_KEY || "dev-jwt-secret");
     let user = await userModel
       .findOne({ email: decoded.email })
       .select("-password");

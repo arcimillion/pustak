@@ -10,11 +10,11 @@ const userSchema=mongoose.Schema({
     email: String,  
     password: String,
     cart: {
-        Type: Array,
+        type: Array,
         default: []
     },
     orders: {
-        Type: Array,
+        type: Array,
         default: []
     },
     contact: Number, 
