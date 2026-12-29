@@ -1,48 +1,80 @@
 <%- include('./partials/header') %>
+
     <% if (typeof success !== 'undefined' && success.length > 0) { %>
-        <div class="fixed top-16 left-1/2 -translate-x-1/2 z-50 px-5 py-2 rounded-md bg-blue-500 shadow">
-            <span class="text-sm text-white"><%= success %></span>
+        <div class="fixed top-20 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-lg bg-stone-900 shadow-lg">
+            <span class="text-sm font-medium text-white"><%= success %></span>
         </div>
     <% } %>
-    <div class="w-full min-h-screen flex items-start px-20 py-20">
-        <div class="w-[25%] flex flex-col items-start">
-            <div class="flex flex-col">
-                <a class="block w-fit mb-2" href="/owners/products">All Products</a>
-                <a class="block w-fit mb-2" href="/owners/admin">Create new product</a>
+
+    <div class="max-w-6xl mx-auto px-6 py-12 md:py-16">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-stone-200">
+            <div>
+                <p class="text-sm font-medium text-amber-700 mb-2">Owner dashboard</p>
+                <h1 class="font-display text-3xl md:text-4xl font-semibold tracking-tight text-stone-900">
+                    Manage products
+                </h1>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-4">
+                <div class="flex items-center gap-1 p-1 bg-stone-100 rounded-lg text-sm font-medium">
+                    <a href="/owners/products" class="px-3 py-1.5 rounded-md bg-white text-stone-900 shadow-sm whitespace-nowrap">All products</a>
+                    <a href="/owners/admin" class="px-3 py-1.5 rounded-md text-stone-600 hover:text-stone-900 whitespace-nowrap">Create new</a>
+                </div>
+                <% if (products.length > 0) { %>
+                    <form action="/owners/products/delete-all" method="post">
+                        <button type="submit" class="px-4 py-2 rounded-lg border border-red-200 text-sm font-medium text-red-600 hover:bg-red-50 transition-colors whitespace-nowrap">
+                            Delete all
+                        </button>
+                    </form>
+                <% } %>
             </div>
         </div>
-        <div class="w-[75%] flex flex-col gap-5">
-            <% if (products.length > 0) { %>
-                <form action="/owners/products/delete-all" method="post">
-                    <button type="submit" class="text-red-500">Delete all</button>
-                </form>
+
+        <div class="mt-10">
+            <% if (products.length === 0) { %>
+                <div class="rounded-2xl border border-stone-200 bg-white p-12 text-center shadow-sm">
+                    <h2 class="font-display text-2xl font-semibold text-stone-900">No products yet</h2>
+                    <p class="text-stone-500 mt-2 text-sm sm:text-base">
+                        Add your first book to populate the reader shelf.
+                    </p>
+                    <a href="/owners/admin" class="inline-block mt-6 px-5 py-2.5 rounded-lg bg-amber-700 hover:bg-amber-800 text-white text-sm font-semibold transition-colors">
+                        Create product
+                    </a>
+                </div>
             <% } else { %>
-                <p class="text-stone-500">No products yet. <a class="text-blue-600 underline" href="/owners/admin">Create one</a>.</p>
-            <% } %>
-            <div class="flex items-start flex-wrap gap-5">
-                <% products.forEach(function(product) { %>
-                    <div class="w-60">
-                        <div class="w-full h-52 flex items-center justify-center bg-[<%= product.bgcolor || '#f5f5f4' %>]">
-                            <% if (product.image) { %>
-                                <img class="h-[12rem] object-contain" src="data:image/jpeg;base64,<%= product.image.toString('base64') %>" alt="<%= product.name %>">
-                            <% } else { %>
-                                <span class="text-sm text-stone-500">No image</span>
-                            <% } %>
-                        </div>
-                        <div class="flex justify-between items-center px-4 py-4 bg-[<%= product.panelcolor || '#e7e5e4' %>] text-[<%= product.textcolor || '#1c1917' %>]">
-                            <div>
-                                <h3><%= product.name %></h3>
-                                <h4>₹ <%= product.price %></h4>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <% products.forEach(function(product) { %>
+                        <div class="rounded-2xl overflow-hidden border border-stone-200 bg-white shadow-sm flex flex-col">
+                            <div class="w-full aspect-[4/3] flex items-center justify-center p-6 bg-[<%= product.bgcolor || '#f5f5f4' %>]">
+                                <% if (product.image) { %>
+                                    <img class="h-full max-h-48 object-contain" src="data:image/jpeg;base64,<%= product.image.toString('base64') %>" alt="<%= product.name %>" referrerpolicy="no-referrer">
+                                <% } else { %>
+                                    <span class="font-display text-lg text-stone-400">No cover</span>
+                                <% } %>
                             </div>
-                            <form action="/products/delete/<%= product._id %>" method="post">
-                                <button type="submit" class="w-7 h-7 flex items-center justify-center rounded-full bg-white text-red-600" title="Delete">
-                                    <i class="ri-delete-bin-line"></i>
-                                </button>
-                            </form>
+                            <div class="p-5 flex items-center justify-between gap-4 border-t border-stone-200 bg-[<%= product.panelcolor || '#ffffff' %>] text-[<%= product.textcolor || '#1c1917' %>]">
+                                <div class="min-w-0">
+                                    <h3 class="font-semibold text-base truncate"><%= product.name %></h3>
+                                    <p class="text-sm opacity-80 tabular-nums mt-0.5">
+                                        ₹ <%= product.price %><% if (product.discount > 0) { %> · ₹ <%= product.discount %> off<% } %>
+                                    </p>
+                                </div>
+                                <div class="flex items-center gap-2 shrink-0">
+                                    <a href="/products/edit/<%= product._id %>" class="w-9 h-9 flex items-center justify-center rounded-lg bg-white border border-stone-200 text-stone-700 hover:bg-stone-100 transition-colors" title="Edit product">
+                                        <i class="ri-pencil-line"></i>
+                                    </a>
+                                    <form action="/products/delete/<%= product._id %>" method="post">
+                                        <button type="submit" class="w-9 h-9 flex items-center justify-center rounded-lg bg-white border border-stone-200 text-red-600 hover:bg-red-50 transition-colors" title="Delete product">
+                                            <i class="ri-delete-bin-line"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
                         </div>
-                    </div>
-                <% }) %>
-            </div>
+                    <% }) %>
+                </div>
+            <% } %>
         </div>
     </div>
+
 <%- include('./partials/footer') %>

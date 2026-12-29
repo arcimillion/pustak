@@ -1,0 +1,156 @@
+<%- include('./partials/header') %>
+
+    <% if (typeof success !== 'undefined' && success.length > 0) { %>
+        <div class="fixed top-20 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-lg bg-stone-900 shadow-lg">
+            <span class="text-sm font-medium text-white"><%= success %></span>
+        </div>
+    <% } %>
+
+    <div class="max-w-6xl mx-auto px-6 py-12 md:py-16">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-stone-200">
+            <div>
+                <p class="text-sm font-medium text-amber-700 mb-2">Owner dashboard</p>
+                <h1 class="font-display text-3xl md:text-4xl font-semibold tracking-tight text-stone-900">
+                    Edit “<%= product.name %>”
+                </h1>
+                <p class="text-stone-500 mt-1.5 text-sm sm:text-base">
+                    Update the title, pricing, cover, or colors for this book.
+                </p>
+            </div>
+
+            <div class="flex items-center gap-1 p-1 bg-stone-100 rounded-lg text-sm font-medium w-fit">
+                <a href="/owners/products" class="px-3 py-1.5 rounded-md text-stone-600 hover:text-stone-900 whitespace-nowrap">All products</a>
+                <a href="/owners/admin" class="px-3 py-1.5 rounded-md text-stone-600 hover:text-stone-900 whitespace-nowrap">Create new</a>
+            </div>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <aside class="lg:col-span-4 lg:sticky lg:top-24">
+                <p class="text-sm font-medium text-stone-500 mb-3">Currently editing</p>
+                <div class="rounded-2xl overflow-hidden border border-stone-200 bg-white shadow-sm">
+                    <div class="w-full aspect-[4/3] flex items-center justify-center p-6 bg-[<%= product.bgcolor || '#f5f5f4' %>]">
+                        <% if (product.image) { %>
+                            <img class="h-full max-h-48 object-contain" src="data:image/jpeg;base64,<%= product.image.toString('base64') %>" alt="<%= product.name %>" referrerpolicy="no-referrer">
+                        <% } else { %>
+                            <span class="font-display text-lg text-stone-400">No cover</span>
+                        <% } %>
+                    </div>
+                    <div class="p-5 border-t border-stone-200 bg-[<%= product.panelcolor || '#ffffff' %>] text-[<%= product.textcolor || '#1c1917' %>]">
+                        <h3 class="font-semibold text-base truncate"><%= product.name %></h3>
+                        <p class="text-sm opacity-80 tabular-nums mt-0.5">
+                            ₹ <%= product.price %><% if (product.discount > 0) { %> · ₹ <%= product.discount %> off<% } %>
+                        </p>
+                    </div>
+                </div>
+            </aside>
+
+            <div class="lg:col-span-8">
+            <form autocomplete="off" action="/products/edit/<%= product._id %>" method="post" enctype="multipart/form-data" class="bg-white rounded-2xl border border-stone-200 shadow-sm p-8 md:p-10 space-y-8">
+                <div>
+                    <h2 class="font-display text-xl font-semibold text-stone-900 mb-5">Product details</h2>
+                    <div class="mb-5">
+                        <label for="image" class="block text-sm font-medium text-stone-700 mb-2">Replace cover image (optional)</label>
+                        <input
+                            id="image"
+                            name="image"
+                            type="file"
+                            accept="image/*"
+                            class="block w-full text-sm text-stone-600 file:mr-4 file:py-2.5 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-stone-100 file:text-stone-800 hover:file:bg-stone-200 cursor-pointer"
+                        >
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="sm:col-span-2">
+                            <label for="name" class="block text-sm font-medium text-stone-700 mb-1.5">Book title</label>
+                            <input
+                                id="name"
+                                name="name"
+                                type="text"
+                                value="<%= product.name %>"
+                                required
+                                class="w-full px-4 py-3 rounded-lg bg-stone-100 border border-stone-200 text-stone-800 focus:outline-none focus:ring-2 focus:ring-amber-600 focus:border-transparent transition"
+                            >
+                        </div>
+                        <div>
+                            <label for="price" class="block text-sm font-medium text-stone-700 mb-1.5">Price (₹)</label>
+                            <input
+                                id="price"
+                                name="price"
+                                type="number"
+                                min="0"
+                                step="1"
+                                value="<%= product.price %>"
+                                required
+                                class="w-full px-4 py-3 rounded-lg bg-stone-100 border border-stone-200 text-stone-800 tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-600 focus:border-transparent transition"
+                            >
+                        </div>
+                        <div>
+                            <label for="discount" class="block text-sm font-medium text-stone-700 mb-1.5">Discount (₹)</label>
+                            <input
+                                id="discount"
+                                name="discount"
+                                type="number"
+                                min="0"
+                                step="1"
+                                value="<%= product.discount || 0 %>"
+                                class="w-full px-4 py-3 rounded-lg bg-stone-100 border border-stone-200 text-stone-800 tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-600 focus:border-transparent transition"
+                            >
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-6 border-t border-stone-200">
+                    <h2 class="font-display text-xl font-semibold text-stone-900 mb-2">Card colors</h2>
+                    <p class="text-sm text-stone-500 mb-5">Optional hex codes.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div>
+                            <label for="bgcolor" class="block text-sm font-medium text-stone-700 mb-1.5">Background</label>
+                            <input
+                                id="bgcolor"
+                                name="bgcolor"
+                                type="text"
+                                value="<%= product.bgcolor || '' %>"
+                                placeholder="#f5f5f4"
+                                class="w-full px-4 py-3 rounded-lg bg-stone-100 border border-stone-200 text-stone-800 focus:outline-none focus:ring-2 focus:ring-amber-600 focus:border-transparent transition"
+                            >
+                        </div>
+                        <div>
+                            <label for="panelcolor" class="block text-sm font-medium text-stone-700 mb-1.5">Panel</label>
+                            <input
+                                id="panelcolor"
+                                name="panelcolor"
+                                type="text"
+                                value="<%= product.panelcolor || '' %>"
+                                placeholder="#ffffff"
+                                class="w-full px-4 py-3 rounded-lg bg-stone-100 border border-stone-200 text-stone-800 focus:outline-none focus:ring-2 focus:ring-amber-600 focus:border-transparent transition"
+                            >
+                        </div>
+                        <div>
+                            <label for="textcolor" class="block text-sm font-medium text-stone-700 mb-1.5">Text</label>
+                            <input
+                                id="textcolor"
+                                name="textcolor"
+                                type="text"
+                                value="<%= product.textcolor || '' %>"
+                                placeholder="#1c1917"
+                                class="w-full px-4 py-3 rounded-lg bg-stone-100 border border-stone-200 text-stone-800 focus:outline-none focus:ring-2 focus:ring-amber-600 focus:border-transparent transition"
+                            >
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-4 flex items-center gap-4">
+                    <input
+                        type="submit"
+                        value="Save Changes"
+                        class="px-6 py-3 rounded-lg bg-amber-700 hover:bg-amber-800 text-white font-semibold cursor-pointer transition shadow-sm"
+                    >
+                    <a href="/owners/products" class="text-sm font-medium text-stone-600 hover:text-stone-900">
+                        Cancel
+                    </a>
+                </div>
+            </form>
+            </div>
+        </div>
+    </div>
+
+<%- include('./partials/footer') %>

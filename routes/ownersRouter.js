@@ -11,8 +11,7 @@ router.get("/", (req, res) => {
 });
 
 router.get("/login", (req, res) => {
-  let error = req.flash("error");
-  res.render("owner-login", { error });
+  res.redirect("/login");
 });
 
 router.post("/login", async (req, res, next) => {
@@ -21,19 +20,19 @@ router.post("/login", async (req, res, next) => {
     const password = typeof req.body.password === "string" ? req.body.password : "";
     if (!email || !password) {
       req.flash("error", "Email and password are required");
-      return res.redirect("/owners/login");
+      return res.redirect("/login");
     }
 
     const owner = await ownerModel.findOne({ email });
     if (!owner) {
       req.flash("error", "Invalid email or password");
-      return res.redirect("/owners/login");
+      return res.redirect("/login");
     }
 
     const match = await bcrypt.compare(password, owner.password);
     if (!match) {
       req.flash("error", "Invalid email or password");
-      return res.redirect("/owners/login");
+      return res.redirect("/login");
     }
 
     const token = jwt.sign(
@@ -50,7 +49,7 @@ router.post("/login", async (req, res, next) => {
 
 router.get("/logout", (req, res) => {
   res.clearCookie("owner_token");
-  res.redirect("/owners/login");
+  res.redirect("/");
 });
 
 router.get("/admin", isOwnerLoggedIn, (req, res) => {

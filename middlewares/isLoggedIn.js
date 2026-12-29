@@ -4,7 +4,7 @@ const userModel = require("../models/usermodel");
 module.exports = async function (req, res, next) {
   if (!req.cookies.token) {
     req.flash("error", "You need to login first");
-    return res.redirect("/");
+    return res.redirect("/login");
   }
 
   try {
@@ -15,7 +15,7 @@ module.exports = async function (req, res, next) {
     if (!user) {
       res.clearCookie("token");
       req.flash("error", "You need to login first");
-      return res.redirect("/");
+      return res.redirect("/login");
     }
     req.user = user;
     next();
@@ -23,7 +23,7 @@ module.exports = async function (req, res, next) {
     if (err.name === "JsonWebTokenError" || err.name === "TokenExpiredError") {
       res.clearCookie("token");
       req.flash("error", "Session expired, please login again.");
-      return res.redirect("/");
+      return res.redirect("/login");
     }
     next(err);
   }

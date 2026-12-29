@@ -1,0 +1,122 @@
+<%- include('./partials/header') %>
+
+    <!-- Hero Section -->
+    <section class="w-full bg-stone-50 border-b border-stone-200">
+        <div class="max-w-4xl mx-auto px-6 py-20 md:py-28 text-center">
+            <p class="text-sm font-medium text-amber-700 mb-4">Community book rentals</p>
+            <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-stone-900 leading-[1.08]" style="text-wrap: balance;">
+                Read more, own less.
+            </h1>
+            <p class="mt-5 text-base sm:text-lg text-stone-600 leading-relaxed max-w-xl mx-auto">
+                Borrow curated fiction, essays, and classics from <span class="text-stone-900 font-medium">pustak</span> for a fraction of the cover price. Return whenever you finish and pick up your next read.
+            </p>
+            <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+                <a href="/shop" class="px-6 py-3 rounded-lg bg-amber-700 hover:bg-amber-800 text-white text-sm font-semibold transition-colors shadow-sm whitespace-nowrap">
+                    Browse the shelf
+                </a>
+                <% if (!(typeof isUserLoggedIn !== 'undefined' && isUserLoggedIn)) { %>
+                    <a href="/login" class="px-6 py-3 rounded-lg bg-stone-900 hover:bg-stone-800 text-white text-sm font-semibold transition-colors shadow-sm whitespace-nowrap">
+                        Create account
+                    </a>
+                <% } else { %>
+                    <a href="/cart" class="px-6 py-3 rounded-lg border border-stone-300 bg-white hover:bg-stone-100 text-stone-900 text-sm font-semibold transition-colors whitespace-nowrap">
+                        View cart
+                    </a>
+                <% } %>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Shelf -->
+    <section class="w-full bg-white border-b border-stone-200">
+        <div class="max-w-6xl mx-auto px-6 py-16 md:py-20">
+            <div class="flex items-end justify-between gap-6 mb-10">
+                <div>
+                    <h2 class="font-display text-3xl font-semibold tracking-tight text-stone-900">
+                        Recently on the shelf
+                    </h2>
+                    <p class="text-stone-500 mt-1.5 text-sm sm:text-base">
+                        Fresh arrivals ready to rent and read.
+                    </p>
+                </div>
+                <a href="/shop" class="text-sm font-medium text-amber-700 hover:text-amber-800 underline underline-offset-4 whitespace-nowrap shrink-0">
+                    View all books
+                </a>
+            </div>
+
+            <% if (typeof featured !== 'undefined' && featured.length > 0) { %>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <% featured.forEach(function(product) { %>
+                        <div class="group rounded-2xl overflow-hidden border border-stone-200 bg-stone-50 transition-transform duration-200 hover:-translate-y-0.5 flex flex-col">
+                            <a href="/product/<%= product._id %>" class="w-full aspect-[4/3] flex items-center justify-center p-6 bg-[<%= product.bgcolor || '#f5f5f4' %>]">
+                                <% if (product.image) { %>
+                                    <img class="h-full max-h-48 object-contain" src="data:image/jpeg;base64,<%= product.image.toString('base64') %>" alt="<%= product.name %>" referrerpolicy="no-referrer">
+                                <% } else { %>
+                                    <span class="font-display text-lg text-stone-400">No cover</span>
+                                <% } %>
+                            </a>
+                            <div class="p-5 flex items-center justify-between gap-4 border-t border-stone-200 bg-[<%= product.panelcolor || '#ffffff' %>] text-[<%= product.textcolor || '#1c1917' %>]">
+                                <a href="/product/<%= product._id %>" class="min-w-0 flex-1">
+                                    <h3 class="font-semibold text-base truncate hover:underline"><%= product.name %></h3>
+                                    <p class="text-sm opacity-80 tabular-nums mt-0.5">
+                                        ₹ <%= product.price %><% if (product.discount > 0) { %> · ₹ <%= product.discount %> off<% } %>
+                                    </p>
+                                </a>
+                                <a href="/addtocart/<%= product._id %>" class="w-9 h-9 rounded-lg bg-stone-900 text-white hover:bg-amber-700 flex items-center justify-center transition-colors shrink-0" title="Add to cart">
+                                    <i class="ri-add-line"></i>
+                                </a>
+                            </div>
+                        </div>
+                    <% }) %>
+                </div>
+            <% } else { %>
+                <div class="rounded-2xl border border-stone-200 bg-stone-50 px-8 py-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+                    <div>
+                        <h3 class="font-display text-xl font-semibold text-stone-900">Your shelf is waiting</h3>
+                        <p class="text-stone-500 mt-1 text-sm sm:text-base max-w-lg">
+                            Sign in to browse available titles or manage the shelf.
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 shrink-0">
+                        <a href="/login" class="px-5 py-2.5 rounded-lg bg-amber-700 hover:bg-amber-800 text-sm font-semibold text-white transition-colors whitespace-nowrap">
+                            Sign in
+                        </a>
+                    </div>
+                </div>
+            <% } %>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="w-full bg-stone-50">
+        <div class="max-w-6xl mx-auto px-6 py-16 md:py-20">
+            <h2 class="font-display text-3xl font-semibold tracking-tight text-stone-900 mb-10">
+                How renting works
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <div class="pt-6 border-t border-stone-300">
+                    <p class="text-sm font-medium text-amber-700 tabular-nums">01</p>
+                    <h3 class="text-lg font-semibold text-stone-900 mt-2">Pick your read</h3>
+                    <p class="text-sm sm:text-base text-stone-600 mt-2 leading-relaxed">
+                        Browse the shelf, sort by newest or discounted titles, and add books straight to your cart.
+                    </p>
+                </div>
+                <div class="pt-6 border-t border-stone-300">
+                    <p class="text-sm font-medium text-amber-700 tabular-nums">02</p>
+                    <h3 class="text-lg font-semibold text-stone-900 mt-2">Pay less than retail</h3>
+                    <p class="text-sm sm:text-base text-stone-600 mt-2 leading-relaxed">
+                        Every book shows clear pricing, discounts, and a simple flat platform fee with free shipping.
+                    </p>
+                </div>
+                <div class="pt-6 border-t border-stone-300">
+                    <p class="text-sm font-medium text-amber-700 tabular-nums">03</p>
+                    <h3 class="text-lg font-semibold text-stone-900 mt-2">Return and swap</h3>
+                    <p class="text-sm sm:text-base text-stone-600 mt-2 leading-relaxed">
+                        Keep your bookshelf light—finish a title, return it, and move straight on to your next favorite.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<%- include('./partials/footer') %>

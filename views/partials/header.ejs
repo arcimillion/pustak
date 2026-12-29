@@ -4,25 +4,60 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Pustak — Rent Your Next Read</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Fraunces', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
 </head>
 
-<body class="font-['helvetica_now_display']">
-    <nav class="w-full fixed top-0 left-0 px-5 py-3 flex items-center justify-between bg-white/90 z-40">
-        <a href="/" class="text-xl font-semibold">Pustak</a>
-        <div class="flex items-center gap-5 text-sm">
-            <% if (typeof isUserLoggedIn !== 'undefined' && isUserLoggedIn) { %>
-                <a href="/shop">Shop</a>
-                <a href="/cart">Cart</a>
-                <a class="text-red-600" href="/users/logout">Logout</a>
-            <% } else if (typeof isOwnerLoggedIn !== 'undefined' && isOwnerLoggedIn) { %>
-                <a href="/owners/products">Products</a>
-                <a href="/owners/admin">Create Product</a>
-                <a class="text-red-600" href="/owners/logout">Logout</a>
-            <% } else { %>
-                <a href="/owners/login">Owner Login</a>
-            <% } %>
+<body class="font-sans bg-stone-50 text-stone-800 antialiased min-h-screen flex flex-col">
+    <header class="sticky top-0 z-40 w-full bg-stone-50/90 backdrop-blur border-b border-stone-200">
+        <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between gap-8">
+            <a href="/" class="font-display text-2xl font-semibold tracking-tight text-stone-900 whitespace-nowrap shrink-0">
+                pustak
+            </a>
+
+            <nav class="hidden sm:flex items-center gap-6 text-sm font-medium text-stone-600">
+                <a href="/" class="hover:text-stone-900 transition-colors whitespace-nowrap shrink-0">Home</a>
+                <a href="/shop" class="hover:text-stone-900 transition-colors whitespace-nowrap shrink-0">Shop</a>
+                <% if (typeof isUserLoggedIn !== 'undefined' && isUserLoggedIn) { %>
+                    <a href="/cart" class="hover:text-stone-900 transition-colors whitespace-nowrap shrink-0">Cart</a>
+                <% } %>
+                <% if (typeof isOwnerLoggedIn !== 'undefined' && isOwnerLoggedIn) { %>
+                    <a href="/owners/products" class="hover:text-stone-900 transition-colors whitespace-nowrap shrink-0">Products</a>
+                    <a href="/owners/admin" class="hover:text-stone-900 transition-colors whitespace-nowrap shrink-0">Create</a>
+                <% } %>
+            </nav>
+
+            <div class="flex items-center shrink-0">
+                <% if (typeof isUserLoggedIn !== 'undefined' && isUserLoggedIn) { %>
+                    <a href="/users/logout" class="px-4 py-2 text-sm font-medium rounded-lg border border-stone-300 text-stone-800 hover:bg-stone-100 transition-colors whitespace-nowrap shrink-0">
+                        Logout
+                    </a>
+                <% } else if (typeof isOwnerLoggedIn !== 'undefined' && isOwnerLoggedIn) { %>
+                    <a href="/owners/logout" class="px-4 py-2 text-sm font-medium rounded-lg border border-stone-300 text-stone-800 hover:bg-stone-100 transition-colors whitespace-nowrap shrink-0">
+                        Logout
+                    </a>
+                <% } else { %>
+                    <a href="/login" class="px-4 py-2 text-sm font-semibold rounded-lg bg-amber-700 hover:bg-amber-800 text-white transition-colors whitespace-nowrap shrink-0">
+                        Sign in
+                    </a>
+                <% } %>
+            </div>
         </div>
-    </nav>
+    </header>
+    <main class="flex-1">
