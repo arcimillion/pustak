@@ -12,11 +12,19 @@ module.exports = async function (req, res, next) {
     let user = await userModel
       .findOne({ email: decoded.email })
       .select("-password");
+    if (!user) {
+      res.clearCookie("token");
+      req.flash("error", "You need to login first");
+      return res.redirect("/");
+    }
     req.user = user;
     next();
-    
   } catch (err) {
-    req.flash("error", "Something went wrong.");
-    res.redirect("/");
+    if (err.name === "JsonWebTokenError" || err.name === "TokenExpiredError") {
+      res.clearCookie("token");
+      req.flash("error", "Session expired, please login again.");
+      return res.redirect("/");
+    }
+    next(err);
   }
 };

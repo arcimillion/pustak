@@ -23,6 +23,11 @@ app.use(
     })
 )
 app.use(flash())
+app.use((req, res, next) => {
+    res.locals.isUserLoggedIn = Boolean(req.cookies.token);
+    res.locals.isOwnerLoggedIn = Boolean(req.cookies.owner_token);
+    next();
+});
 app.use(express.static(path.join(__dirname, "public")));
 app.set("view engine", "ejs")
 
@@ -31,9 +36,13 @@ app.use("/users",usersRouter);
 app.use("/products", productsRouter);
 app.use("/", indexRouter);
 
-// Graceful fallback when MongoDB is offline in AI Studio
+// Graceful fallback when MongoDB is offline in AI Studio or uploads fail validation
 app.use((err, req, res, next) => {
     const msg = err && err.message ? err.message : "";
+    if (err && (err.name === "MulterError" || msg === "Only image files are allowed")) {
+        req.flash("success", msg || "Invalid image upload");
+        return res.redirect("/owners/admin");
+    }
     if (
         err.name === "MongooseError" ||
         err.name === "MongoNetworkError" ||
