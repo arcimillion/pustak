@@ -22,7 +22,7 @@ module.exports.registerUser=async (req, res, next)=>{
                         })
                         let token=generateToken(user)
                         res.cookie("token",token);
-                        res.send(token);
+                        res.redirect("/shop");
                     } catch (createErr) {
                         next(createErr);
                     }
@@ -46,7 +46,7 @@ module.exports.loginUser = async (req, res)=>{
             if (result) {
                 let token = generateToken(user);
                 res.cookie("token", token);
-                res.send("u shall log in");
+                res.redirect("/shop");
             } else {
                 res.status(401).send("Incorrect password");
             }
