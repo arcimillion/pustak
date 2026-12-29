@@ -7,6 +7,10 @@ const productSchema=mongoose.Schema({
         type:Number,
         default:0
     },
+    tags:{
+        type:[String],
+        default:[]
+    },
     bgcolor: String,
     panelcolor: String,
     textcolor: String

@@ -48,19 +48,37 @@ router.get("/shop", isloggedin, async (req, res, next) => {
       price_asc: { price: 1 },
       price_desc: { price: -1 },
     };
-    const filterMap = {
-      discounted: { discount: { $gt: 0 } },
-    };
-    const filter = filterMap[req.query.filter] || {};
-    const sort = sortMap[req.query.sortby] || {};
+    const filter = {};
+    const activeFilter = req.query.filter === "discounted" ? "discounted" : "";
+    if (activeFilter === "discounted") {
+      filter.discount = { $gt: 0 };
+    }
 
-    let products = await productModel.find(filter).sort(sort);
-    let success = req.flash("success");
+    const tag = typeof req.query.tag === "string" ? req.query.tag.trim().toLowerCase() : "";
+    if (tag) {
+      filter.tags = tag;
+    }
+
+    const q = typeof req.query.q === "string" ? req.query.q.trim() : "";
+    if (q) {
+      const escaped = q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const regex = new RegExp(escaped, "i");
+      filter.$or = [{ name: regex }, { tags: regex }];
+    }
+
+    const sort = sortMap[req.query.sortby] || {};
+    const products = await productModel.find(filter).sort(sort);
+    const allTags = (await productModel.distinct("tags")).filter(Boolean).sort();
+    const success = req.flash("success");
+
     res.render("shop", {
       products,
+      allTags,
+      q,
+      tag,
       success,
       sortby: sortMap[req.query.sortby] ? req.query.sortby : "popular",
-      filter: filterMap[req.query.filter] ? req.query.filter : "",
+      filter: activeFilter,
     });
   } catch (err) {
     next(err);

@@ -8,6 +8,11 @@ const isOwnerLoggedIn = require("../middlewares/isOwnerLoggedIn");
 const hexOr = (val, fallback) =>
   typeof val === "string" && /^#[0-9a-f]{3,6}$/i.test(val.trim()) ? val.trim() : fallback;
 
+const parseTags = (val) =>
+  typeof val === "string"
+    ? Array.from(new Set(val.split(",").map((t) => t.trim().toLowerCase()).filter(Boolean)))
+    : [];
+
 router.get("/", (req, res) => {
   res.send("hey hey");
 });
@@ -28,6 +33,7 @@ router.post("/create", isOwnerLoggedIn, upload.single("image"), async (req, res,
       name,
       price,
       discount,
+      tags: parseTags(req.body.tags),
       bgcolor: hexOr(req.body.bgcolor, "#f5f5f4"),
       panelcolor: hexOr(req.body.panelcolor, "#e7e5e4"),
       textcolor: hexOr(req.body.textcolor, "#1c1917"),
@@ -76,6 +82,7 @@ router.post("/edit/:id", isOwnerLoggedIn, upload.single("image"), async (req, re
       name,
       price,
       discount,
+      tags: parseTags(req.body.tags),
       bgcolor: hexOr(req.body.bgcolor, "#f5f5f4"),
       panelcolor: hexOr(req.body.panelcolor, "#e7e5e4"),
       textcolor: hexOr(req.body.textcolor, "#1c1917"),
